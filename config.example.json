@@ -1,0 +1,295 @@
+{
+  "version": "1.0.0",
+  "mode": "paper",
+  "account": {
+    "initial_capital": 10000.0,
+    "currency": "CNY",
+    "primary_ledger": "",
+    "executor": ""
+  },
+  "profiles": {
+    "steady": {
+      "label": "稳健池",
+      "kind": "steady",
+      "universe": [
+        "510300",
+        "510500",
+        "512890",
+        "513100",
+        "518880",
+        "511010"
+      ],
+      "limits": {
+        "max_single": 0.3,
+        "max_positions": 6,
+        "max_equity": 0.8,
+        "min_defensive": 0.2,
+        "rebalance_band": 0.05
+      },
+      "strategy": {
+        "top_n": 2,
+        "momentum_window": 20,
+        "hedge_code": "511010",
+        "index_code": "000300",
+        "use_timing": false,
+        "ma_fast": 20,
+        "ma_slow": 60,
+        "ma_long": 120
+      },
+      "enabled": false,
+      "capital": 10000.0
+    },
+    "aggressive_lf": {
+      "label": "进攻池",
+      "kind": "aggressive",
+      "universe": [
+        "512480",
+        "588000",
+        "515030",
+        "515790",
+        "512660",
+        "512880",
+        "512170",
+        "159869"
+      ],
+      "limits": {
+        "max_single": 0.25,
+        "max_positions": 3,
+        "max_equity": 1.0,
+        "min_defensive": 0.0,
+        "rebalance_band": 0.08,
+        "min_hold_days": 3,
+        "cooldown_days": 5
+      },
+      "strategy": {
+        "top_n": 3,
+        "min_amount": 100000000.0,
+        "max_vol20": 0.4,
+        "max_day_gain": 0.05,
+        "stop_drawdown": 0.12,
+        "time_stop_days": 25,
+        "time_stop_loss": -0.03,
+        "rel_neg_days": 3,
+        "index_code": "000300",
+        "use_timing": true,
+        "ma_fast": 20,
+        "ma_slow": 60,
+        "ma_long": 120,
+        "w_ret20": 0.5,
+        "w_ret60": 0.3,
+        "w_rel": 0.2
+      },
+      "enabled": true,
+      "capital": 10000.0
+    },
+    "aggressive": {
+      "label": "激进模式",
+      "kind": "aggressive",
+      "capital": 500.0,
+      "enabled": false,
+      "llm_led": true,
+      "horizon": "short",
+      "discretion": {
+        "enabled": true,
+        "allow_below_ma20": true,
+        "equity_override": 0.15
+      },
+      "universe": [
+        "512480",
+        "588000",
+        "515030",
+        "515790",
+        "512660",
+        "512880",
+        "512170",
+        "159869"
+      ],
+      "limits": {
+        "max_single": 0.4,
+        "max_positions": 3,
+        "max_equity": 1.0,
+        "min_defensive": 0.0,
+        "rebalance_band": 0.02,
+        "min_hold_days": 1,
+        "cooldown_days": 2
+      },
+      "strategy": {
+        "top_n": 3,
+        "min_amount": 50000000.0,
+        "max_vol20": 0.7,
+        "max_day_gain": 0.1,
+        "stop_drawdown": 0.05,
+        "time_stop_days": 5,
+        "time_stop_loss": -0.015,
+        "rel_neg_days": 1,
+        "index_code": "000300",
+        "use_timing": true,
+        "ma_fast": 20,
+        "ma_slow": 60,
+        "ma_long": 120,
+        "w_ret20": 0.5,
+        "w_ret60": 0.3,
+        "w_rel": 0.2
+      }
+    }
+  },
+  "llm": {
+    "enabled": true,
+    "model": "deepseek-flash",
+    "research_model": "deepseek-v4-pro",
+    "temperature": 0.0,
+    "base_url": "https://api.deepseek.com",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "api_key": "",
+    "daily_budget_cny": 2.0,
+    "timeout_sec": 120,
+    "max_retries": 2,
+    "fallback": "rules",
+    "max_lessons": 8,
+    "lesson_token_budget": 2000,
+    "price_in_cny_per_mtok": 1.0,
+    "price_out_cny_per_mtok": 2.0,
+    "disable_thinking": true
+  },
+  "broker": {
+    "adapter": "manual",
+    "auto_execute": false,
+    "commission_rate": 0.00025,
+    "min_commission": 5.0,
+    "slippage_bp": 5.0,
+    "lot_size": 100,
+    "qmt_path": "",
+    "qmt_account": "",
+    "qmt_account_type": "STOCK",
+    "http_base_url": "",
+    "http_token": "",
+    "http_timeout": 10,
+    "auto_sync": false
+  },
+  "data": {
+    "source": "auto",
+    "primary": "sina",
+    "backup": "eastmoney",
+    "cache_dir": "data/cache",
+    "history_days": 2600,
+    "timeout_sec": 20,
+    "retries": 3,
+    "request_interval_sec": 0.35,
+    "allow_synthetic": true,
+    "quality_max_abs_change": 0.12,
+    "repair_splits": true,
+    "split_jump_threshold": 0.25
+  },
+  "search": {
+    "provider": "auto",
+    "tavily": {
+      "api_key": "",
+      "api_key_env": "TAVILY_API_KEY",
+      "endpoint": "https://api.tavily.com/search"
+    },
+    "serper": {
+      "api_key": "",
+      "api_key_env": "SERPER_API_KEY",
+      "endpoint": "https://google.serper.dev/news"
+    },
+    "timeout_sec": 25,
+    "max_results": 20,
+    "rate_limit_sec": 1.0
+  },
+  "decision": {
+    "mode": "close",
+    "live_auto_execute": false,
+    "live_max_orders_per_day": 2
+  },
+  "intraday": {
+    "enabled": true,
+    "interval_sec": 300,
+    "max_orders_per_day": 2,
+    "min_gap_sec": 1800
+  },
+  "risk": {
+    "single_stop_loss": -0.1,
+    "single_peak_drawdown": -0.12,
+    "portfolio_dd_half": -0.12,
+    "portfolio_dd_flat": -0.18,
+    "halt_days": 5,
+    "annual_vol_cap": 0.35,
+    "vol_reduce_ratio": 0.5,
+    "index_crash_day": -0.05
+  },
+  "schedule": {
+    "enabled": true,
+    "jobs": [
+      {
+        "id": "decide_m",
+        "time": "08:10",
+        "label": "决策兜底（开盘前）"
+      },
+      {
+        "id": "morning",
+        "time": "08:30",
+        "label": "更新行情"
+      },
+      {
+        "id": "orders",
+        "time": "08:40",
+        "label": "生成订单"
+      },
+      {
+        "id": "execute",
+        "time": "09:35",
+        "label": "执行订单"
+      },
+      {
+        "id": "settle",
+        "time": "15:05",
+        "label": "收盘结算"
+      },
+      {
+        "id": "signal",
+        "time": "15:10",
+        "label": "计算信号"
+      },
+      {
+        "id": "snapshot",
+        "time": "15:30",
+        "label": "拼装快照"
+      },
+      {
+        "id": "decide_e",
+        "time": "15:35",
+        "label": "收盘后决策"
+      },
+      {
+        "id": "decide_repair",
+        "time": "18:05",
+        "label": "决策修复"
+      }
+    ]
+  },
+  "ui": {
+    "theme": "dark",
+    "chart_days": 120,
+    "window": {
+      "width": 1280,
+      "height": 747
+    }
+  },
+  "mobile": {
+    "enabled": true,
+    "port": 8765,
+    "bind": "0.0.0.0",
+    "token": ""
+  },
+  "rpa": {
+    "title": "金长江",
+    "enabled": false,
+    "auto_run": false,
+    "buy_template": "{code}{ENTER}{WAIT:1200}{HOTKEY:221}{ENTER}{WAIT:1800}{CLEAR}{price}{TAB}{CLEAR}{shares}{ENTER}{WAIT:900}{ENTER}",
+    "sell_template": "{code}{ENTER}{WAIT:1200}{HOTKEY:223}{ENTER}{WAIT:1800}{CLEAR}{price}{TAB}{CLEAR}{shares}{ENTER}{WAIT:900}{ENTER}",
+    "buy_template_fast": "{code}{ENTER}{WAIT:1200}{HOTKEY:21}{ENTER}{WAIT:1500}{CLEAR}{shares}{ENTER}{WAIT:900}{ENTER}",
+    "sell_template_fast": "{code}{ENTER}{WAIT:1200}{HOTKEY:23}{ENTER}{WAIT:1500}{CLEAR}{shares}{ENTER}{WAIT:900}{ENTER}",
+    "template_note": "输入前先 {CLEAR} 清空字段（客户端会记住上次的数量，残留值会被当成委托数量提交）。限价单走 221/223；若客户端流程不符，换回 *_fast 模板",
+    "template_mode": "limit"
+  }
+}

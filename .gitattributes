@@ -1,0 +1,24 @@
+# 统一按文本处理，仓库内一律 LF，检出到 Windows 时该换行的再换行
+* text=auto eol=lf
+
+# Windows 批处理必须是 CRLF，否则 cmd 解析多行结构会出问题
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+
+# 图片：不要做换行符转换，也不要尝试 diff
+*.png  binary
+*.ico  binary
+*.jpg  binary
+*.bmp  binary
+
+# 矢量图按文本存，方便 review
+*.svg  text
+*.md   text
+*.py   text
+*.json text
+*.sql  text
+*.html text
+
+# 生成物：GitHub 上折叠显示
+docs/screenshots/*.png linguist-generated=true
+docs/architecture.png  linguist-generated=true

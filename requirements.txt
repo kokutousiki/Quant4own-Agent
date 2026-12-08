@@ -1,0 +1,11 @@
+# 运行时依赖（Windows 10/11，Python 3.11+）
+PyQt5>=5.15.9
+pandas>=2.0
+numpy>=1.24
+pyarrow>=14.0
+
+# 可选：安装后自动优先使用 AkShare 作为行情源（与设计文档 §10 一致）
+# akshare>=1.12.0
+#
+# 可选：实盘直连 miniQMT（需要券商 QMT 客户端，它会自带 xtquant，无需 pip 安装）
+# 实盘通道配置见「设置 → 账户与执行通道」
